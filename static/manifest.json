@@ -1,0 +1,9 @@
+{
+  "name": "Student Performance Prediction",
+  "short_name": "Student AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#172554",
+  "description": "Student performance prediction dashboard"
+}

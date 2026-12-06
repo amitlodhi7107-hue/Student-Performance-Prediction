@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554"><link rel="manifest" href="/static/manifest.json">
+<link rel="stylesheet" href="/static/style.css"><title>Student AI Dashboard</title></head>
+<body><header class="topbar"><div><div class="brand-mark small">SP</div><strong>Student Performance AI</strong></div><a class="logout" href="/logout">Logout ↗</a></header>
+<main class="container">
+<section class="welcome"><div><p class="eyebrow">ADMIN WORKSPACE</p><h1>Performance Dashboard</h1><p class="muted">Student records aur machine-learning predictions manage karein.</p></div><span class="live-pill">● System Online</span></section>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
+<section class="stats"><article class="stat"><span>Total Students</span><b>{{total}}</b></article><article class="stat"><span>Average Predicted Score</span><b>{{avg}}<small>/100</small></b></article><article class="stat"><span>Model</span><b class="model-text">Random Forest</b></article></section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">NEW RECORD</p><h2>Predict Student Performance</h2></div></div>
+<form action="/add" method="post" class="student-form">
+<label>Student Name<input name="name" required placeholder="e.g. Rahul Kumar"></label>
+<label>Roll Number<input name="roll_no" required placeholder="e.g. MCA001"></label>
+<label>Study Hours / Day<input type="number" name="study_hours" min="0" max="24" step="0.1" required placeholder="6"></label>
+<label>Attendance (%)<input type="number" name="attendance" min="0" max="100" step="0.1" required placeholder="85"></label>
+<label>Previous Score (%)<input type="number" name="previous_score" min="0" max="100" step="0.1" required placeholder="72"></label>
+<label>Assignments Completed (%)<input type="number" name="assignments_completed" min="0" max="100" step="0.1" required placeholder="90"></label>
+<button class="primary" type="submit">Run AI Prediction</button></form>
+<p class="hint">Prediction ek estimate hai, actual exam result ki guarantee nahi.</p></section>
+<section class="panel"><div class="panel-heading"><div><p class="eyebrow">RECORDS</p><h2>Student Prediction History</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Study Hrs</th><th>Attendance</th><th>Predicted Score</th><th>Performance</th><th>Action</th></tr></thead><tbody>
+{% for s in students %}<tr><td>{{s.name}}</td><td>{{s.roll_no}}</td><td>{{s.study_hours}}</td><td>{{s.attendance}}%</td><td><b>{{s.predicted_score}}/100</b></td><td><span class="tag">{{s.performance}}</span></td><td><form action="/delete/{{s.id}}" method="post" onsubmit="return confirm('Delete this record?')"><button class="delete" type="submit">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="7" class="empty">Abhi koi student record nahi hai. Upar form se pehla record add karein.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<footer>Student Performance Prediction Using Machine Learning · MCA Mini Project</footer>
+</main><script src="/static/app.js"></script></body></html>

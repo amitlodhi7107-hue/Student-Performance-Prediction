@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+students.db
+student_model.joblib
+.env
+.DS_Store

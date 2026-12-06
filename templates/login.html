@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554"><link rel="manifest" href="/static/manifest.json">
+<link rel="stylesheet" href="/static/style.css"><title>Admin Login | Student AI</title></head>
+<body class="login-page"><main class="login-card">
+<div class="brand-mark">SP</div><p class="eyebrow">MACHINE LEARNING PROJECT</p>
+<h1>Student Performance</h1><p class="muted">Admin dashboard mein sign in karein</p>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
+<form method="post">
+<label>Username<input name="username" required autocomplete="username" placeholder="Enter username"></label>
+<label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Enter password"></label>
+<button class="primary full" type="submit">Login to Dashboard</button></form>
+<p class="hint">Initial demo login: <b>admin</b> / <b>admin123</b></p>
+</main><script src="/static/app.js"></script></body></html>
